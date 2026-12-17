@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procedures</title>
+</head>
+<body>
+    <header>
+        <h3 style="text-align: center; font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">الاجراءات الإدارية</h3>
+        <nav><p><h4>«كل ما يحتاجه الطالب من وثائق وإجراءات إدارية خلال مسيرته الجامعية.»</h4></p></nav>
+    </header>
+    <div>
+        <details class="card">
+        <summary>بطاقة الضمان الاجتماعي</summary>
+        <ul>
+            <li>صورتان شمسيتان</li>
+            <li>شهادة ميلاد</li>
+            <li>نسخة من بطاقة التعريف الوطنية</li>
+            <li>شهادة مدرسية(نسخة) </li>
+        </ul>
+    </details>
+    <details class="card">
+        <summary>المنحة</summary>
+        <ul>
+            <li> شهادة راتب الأبوين أو شهادة عدم العمل</li>
+            <li>صك بريدي مشطوب</li>
+            <li>شهادة مدرسية</li>
+            <li>شهادة وفاة أحد الأبوين (إن وُجد) </li>
+        </ul>
+        <p><mark style="background-color: #05576E; color: white;">ملاحظة :</mark>بالنسبة للطلبة القدامى نفس الوثائق + كشف النقاط</p>
+    </details>
+    
+    <details class="card">
+        <summary>تجميد السنة الجامعية </summary>
+        <ul>
+            <li>رسالة خطية (طلب خطي ) </li>
+            <li>نسخة من شهادة التسجيل</li>
+            <li>بطاقة الطالب</li>
+            <li>مبرر طبي من عند الطبيب أو دراسة تخصص آخر أو الالتحاق بالجيش </li>
+            <li>في الغالب يكون الاجراء قبل إجراء امتحانات الفصل الأول </li>
+        </ul>
+    </details>
+    
+    <details class="card">
+        <summary>ما يستخرج من الادارة</summary>
+        
+        <ul>
+            <li>بطاقة الطالب</li>
+            <li>شهادة تسجيل</li>
+            <li>شهادة مدرسية</li>
+            <li>كشف النقاط</li>
+        </ul>
+        <p><mark style="background-color: rgba(0, 255, 255, 0.333);">ملاحظة : </mark>كالشهادة المدرسية و كشف النقاط تستخرج مرة واحدة فقط </p>
+    </details>
+    <details class="card">
+        <summary>التحويلات</summary>
+        <details>
+            <summary><u>تحويل داخلي </u> : </summary>
+            <ul>
+                <li>نسخة من كشف نقاط البكالوريا</li>
+                <li>نسخة من شهادة التسجيل</li>
+                <li>التحويل يكون من الادراة</li>
+            </ul>
+        </details>
+        <details>
+            <summary><u>تحويل خارجي</u> : </summary>
+            <ul>
+                <li>نسخة من شهادة البكالوريا</li>
+                <li>نسخة من كشوف النقاط</li>
+                <li>نسخة من شهادة التسجيل الجارية</li>
+                <li>شهادة حسن السيرة و السلوك (تطلبها بعض الجامعات) </li>
+                <li>مبرر التحويل </li>
+            </ul>
+        </details>
+    </details>
+    </div>
+
+   <style>
+        :root {
+            --primary-dark: #1b5332;
+            --primary-light:  #e6f2e8;
+            --bg-gradient: linear-gradient(135deg, #f5faf6 0%, #e1f0e4 100%);
+            --text-muted: #4a5d50;
+            --c : #dff6e3;;
+            
+        }
+        nav{
+            background-color: var(--primary-light);
+            height: 50px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            padding-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+       h3{
+        background-color: var(--primary-dark);
+        color: aliceblue;
+        height: 70px;
+        min-width: 130px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(5, 87, 110, 0.15);
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size: 30px;
+        margin-bottom: 1px;
+       }
+        div{
+            display:flex;
+            flex-direction: column; gap: 20px;
+            /*align-items: start;*/
+            font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            background-color: rgba(255, 255, 255, 0);
+            padding-top:20px;
+        }
+        .card{
+            border: solid 2px; border-color: var(--text-muted);
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            min-height: 50px;
+            background-color: #e8f9eb27;
+            color: black;
+        }
+        .card:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,128,128,0.15);
+            background: linear-gradient(to right, var(--c) , #1b533298 );
+            color: white;
+        }
+        summary {
+            cursor: pointer;
+            padding: 18px;
+            font-size: medium;
+            color: black;
+            font-size: 20px;
+        }
+        li{
+            color: black;
+        }
+    
+    </style> 
+</body>
+</html>

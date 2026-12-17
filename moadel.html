@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة المعدل الجامعي</title>
+</head>
+<body>
+
+    <header>
+        <h1>حاسبة المعدل الجامعي</h1>
+        <p>احسب معدلات السداسي والسنة الجامعية</p>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h2>حاسبة معدلات الطلبة</h2>
+            <p>أضف المواد والمعاملات والعلامات لحساب معدلك.</p>
+        </section>
+
+        <section class="calculator">
+
+            <label for="semester">اختر السداسي</label>
+            <select id="semester">
+                <option value="S1">السداسي الأول</option>
+                <option value="S2">السداسي الثاني</option>
+            </select>
+
+            <h2>إضافة مادة</h2>
+
+            <form id="courseForm">
+
+                <label for="courseName">اسم المادة</label>
+                <input type="text" id="courseName" placeholder="مثال: Analyse" required>
+
+                <label for="coefficient">المعامل</label>
+                <input type="number" id="coefficient" min="1" step="1" required>
+
+                <div class="options">
+                    <label>
+                        <input type="checkbox" id="hasTD">
+                        الأعمال الموجهة (TD)
+                    </label>
+
+                    <label>
+                        <input type="checkbox" id="hasTP">
+                        الأعمال التطبيقية (TP)
+                    </label>
+                </div>
+
+                <div id="tdFields" class="component hidden">
+                    <h3>الأعمال الموجهة (TD)</h3>
+                    <label>علامة الأعمال الموجهة</label>
+                    <input type="number" id="tdMark" min="0" max="20" step="0.01">
+
+                    <label>نسبة الأعمال الموجهة (%)</label>
+                    <input type="number" id="tdWeight" min="0" max="100" value="20">
+                </div>
+
+                <div id="tpFields" class="component hidden">
+                    <h3>الأعمال التطبيقية (TP)</h3>
+                    <label>علامة الأعمال التطبيقية</label>
+                    <input type="number" id="tpMark" min="0" max="20" step="0.01">
+
+                    <label>نسبة الأعمال التطبيقية (%)</label>
+                    <input type="number" id="tpWeight" min="0" max="100" value="20">
+                </div>
+
+                <div class="component">
+                    <h3>الامتحان</h3>
+                    <label>علامة الامتحان</label>
+                    <input type="number" id="examMark" min="0" max="20" step="0.01" required>
+
+                    <label>نسبة الامتحان (%)</label>
+                    <input type="number" id="examWeight" min="0" max="100" value="60" required>
+                </div>
+
+                <button type="submit">إضافة المادة</button>
+
+            </form>
+
+        </section>
+
+        <section class="subjects">
+            <h2 id="listTitle">مواد السداسي الأول</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المادة</th>
+                            <th>المعامل</th>
+                            <th>معدل المادة</th>
+                            <th>الإجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsList"></tbody>
+                </table>
+            </div>
+
+            <button type="button" id="calculateButton">حساب معدل السداسي</button>
+
+            <div class="result">
+                <h3>معدل السداسي</h3>
+                <p id="semesterResult">-- / 20</p>
+            </div>
+
+        </section>
+
+        <section class="annual">
+            <h2>المعدل السنوي</h2>
+            <p>احسب معدلك السنوي بعد إدخال علامات السداسيين.</p>
+            <button type="button" id="annualButton">حساب المعدل السنوي</button>
+            <p id="annualResult">-- / 20</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>حاسبة المعدل الجامعي</p>
+    </footer>
+    <style>     
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5faf6;
+            margin: 0;
+            padding: 20px;
+            color: #4a5d50;
+        }
+
+        header {
+            background-color: #1b5332;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        header p {
+            font-size: 16px;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .intro,
+        .calculator,
+        .subjects,
+        .annual {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e1f0e4;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #e1f0e4;
+        }
+
+        h2 {
+            color: #1b5332;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #c5d9c9;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border: 2px solid #1b5332;
+        }
+
+        .options {
+            display: flex;
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .options input {
+            width: auto;
+        }
+
+        .component {
+            background-color: #e6f2e8;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .component h3 {
+            color: #1b5332;
+            margin-top: 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button {
+            background-color: #1b5332;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3b7950;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #1b5332;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e1f0e4;
+        }
+
+        .result {
+            background-color: #e6f2e8;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .result h3 {
+            color: #1b5332;
+        }
+
+        #semesterResult,
+        #annualResult {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1b5332;
+        }
+
+        .delete-button {
+            background-color: #A83E45;
+            margin: 0;
+            padding: 8px 12px;
+        }
+
+        .delete-button:hover {
+            background-color: #842F35;
+        }
+
+        footer {
+            text-align: center;
+            color: #1b5332;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .intro,
+            .calculator,
+            .subjects,
+            .annual {
+                padding: 15px;
+            }
+        }
+
+        /* تحسينات إضافية للهواتف والشاشات الصغيرة */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            main {
+                margin: 15px auto;
+            }
+
+            header {
+                padding: 20px 15px;
+            }
+
+            header h1 {
+                font-size: 22px;
+                line-height: 1.4;
+            }
+
+            header p {
+                font-size: 14px;
+            }
+
+            .intro,
+            .calculator,
+            .subjects,
+            .annual {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .options {
+                flex-direction: column;
+                gap: 10px;
+                margin: 15px 0;
+            }
+
+            button {
+                width: 100%;
+                padding: 13px 16px;
+                font-size: 16px;
+            }
+
+            .delete-button {
+                width: auto;
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+
+            table {
+                min-width: 360px;
+            }
+
+            th,
+            td {
+                padding: 10px 8px;
+                font-size: 14px;
+            }
+
+            #semesterResult,
+            #annualResult {
+                font-size: 24px;
+            }
+        }
+    </style>
+    <script src="script.js"></script>
+</body>
+</html>

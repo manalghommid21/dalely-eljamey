@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Map</title>
+
+<style>
+:root {
+    --primary-dark: #1b5332;
+    --primary-light: #e6f2e8;
+    --bg-gradient: linear-gradient(135deg, #f5faf6 0%, #e1f0e4 100%);
+    --text-muted: #4a5d50;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg-gradient);   
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #c8dfce;
+    max-width: 800px;
+    margin: 20px auto 30px;
+    box-shadow: 0 4px 12px #1b533218;
+    animation: fadeDown 0.8s ease;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    min-height: 50px;
+    margin: auto;
+}
+
+.card {
+    background: #e6f2e8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #00000012;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: fadeUp 0.7s ease both;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 22px #1b533228;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.card:hover img {
+    transform: scale(1.05);
+}
+.info {
+    padding: 15px;
+    color: #164328;
+}
+
+.map-link {
+    display: inline-block;
+    background: var(--primary-dark);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+     transition: 0.3s;
+}
+.map-link:hover {
+    background: #287448;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px #1b533240;
+}
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1> الخريطة والمعالم الجامعية</h1>
+
+<div class="container">
+ <div class="card">
+        <img src="madkal.jpg" alt=" المدخل الرئيسي">
+        <div class="info">
+            <h3>    المدخل  الرئيسي  </h3>
+            <p> المدخل رقم 1 </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/6nicmvKwnYLoSGyx6?g_st=atm"
+               target="_blank">
+               موقع المدخل
+            </a>
+        </div>
+    </div>
+
+
+    <div class="card">
+        <img src="library.jpg" alt="المكتبةالمركزية">
+        <div class="info">
+            <h3> المكتبة الجامعية</h3>
+            <p>مكان المطالعة واستعارة الكتب.</p>
+            <a class="map-link"
+               href="https://goo.gl/maps/f86YWW9sh7Yaf7AKA?g_st=ac"
+               target="_blank">
+               موقع المكتبة 
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="restaurant.jpg" alt="المطعم">
+        <div class="info">
+            <h3>المطعم المركزي</h3>
+            <p>مكان تقديم الوجبات</p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/KfFbKkBYzdUfUo2U7?g_st=ac"
+               target="_blank">
+              موقع المطعم الجامعي 
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="mossala.jpg" alt=" المصلى ">
+        <div class="info">
+            <h3>المصلى الجامعي </h3>
+            <p> فضاء مخصص لصلاة </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/sQub5rXoNY1pow4m8?g_st=atm"
+               target="_blank">
+                 موقع مصلى الجامعة
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="post.jpg" alt="صراف الي">
+        <div class="info">
+            <h3>بريد  القطب الجامعي  </h3>
+            <p>معالملات المصرفية  </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/pavfjEWL1CnCBcnH8?g_st=atm"
+               target="_blank">
+             موقع   الصراف الالي 
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="INFO.jpg" alt="مجمع الاعلام الالي و رياضيات">
+        <div class="info">
+            <h3>   مجمع الاعلام الالي و الرياضيات </h3>
+            <p> مكان مخصص لتدريس تخصص الاعلام الالي و الرياضيات </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/8daATpepDJwrNMBY8?g_st=ac"
+               target="_blank">
+                 موقع مجمع الاعلام الالي و رياضيات
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="sciences.jpg" alt="مجمع كلية العلوم ">
+        <div class="info">
+            <h3>  مجمع العلوم   </h3>
+            <p> مكان تدريس تخصصات تابعة لكلية العلوم </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/rSGoYXGTxwzRRUf4A"
+               target="_blank">
+موقع كلية العلوم    
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="TIC.jpg" alt="مجمع كلية التيكنولوجيا ">
+        <div class="info">
+            <h3>    مجمع كلية التيكنولوجيا </h3>
+            <p> مكان المخصص لتدريس تخصصات التيكنولوجيا </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/RGpE5hZJPJt6AD777?g_st=atm"
+               target="_blank">
+               موقع كلية النيكنولوجيا
+            </a>
+        </div>
+    </div>
+<div class="card">
+        <img src="lopok.jpg" alt="مجمع كليةعلوم المادة ">
+        <div class="info">
+            <h3>  مجمع كليةعلوم مادة   </h3>
+            <p> مكان مخصص لتدريس تخصص علوم المادة </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/xNTwCGT9UBrhqThL9?g_st=atm"
+               target="_blank">
+               موقع مجمع علوم لمادة
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="ABC.jpg" alt="المدرجات ">
+        <div class="info">
+            <h3>  (A,B,C) المدرجات  </h3>
+            <p> مكان تدريس المحضارات </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/VsN8RDoJiUde9yE56?g_st=atm"
+               target="_blank">
+               موقع المدرجات
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="admu.jpg" alt="المجمع الاداري ">
+        <div class="info">
+            <h3>  الادارة   </h3>
+            <p> مكان الخدمات و الوثاىءق الادارية </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/TzW7QaeuDeAUcz689"
+               target="_blank">
+               موقع المجمع الاداري
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="nadi.jpg" alt="النادي ">
+        <div class="info">
+            <h3>    النادي </h3>
+            <p> فضاء النشاطات الجامعية </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/NvcucKZq9anRDz1Y7?g_st=atm"
+               target="_blank">
+               موقع النادي
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="laopf.jpg" alt="مخابر الاعمال التطبيقية  ">
+        <div class="info">
+            <h3>  مخابر الاعمال التطبيقية(الفيزياء) </h3>
+            <p> مكان مخصص للاعمال التطبيقية </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/Jb48xTZYxmkRy5437?g_st=atm"
+               target="_blank">
+               موقع المخابر
+            </a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <img src="workshop.jpg" alt="ورشات الهندسة الميكانيكية ">
+        <div class="info">
+            <h3>   ورشات الهندسة الميكانيكية  </h3>
+            <p>  فضاء مخصص للأعمال والورشات التطبيقية.</p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/svPPBPYa5EpQt7D48?g_st=atm"
+               target="_blank">
+               موقع الورشات
+            </a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="ITCENTER.jpg" alt="مركز تيكنولوجيا ">
+        <div class="info">
+            <h3>   مركز التيكنولوجيا  </h3>
+            <p>مكان المخصص للاعمال التطبيقية   </p>
+            <a class="map-link"
+               href="https://maps.app.goo.gl/pavfjEWL1CnCBcnH8?g_st=atm"
+               target="_blank">
+               موقع مركز التيكنولوجيا
+            </a>
+        </div>
+    </div>
+    
+    
+</div>
+
+
+</body>
+</html>

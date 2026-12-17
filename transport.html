@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>النقل الجامعي</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>النقل الجامعي</h1>
+        <p>مواقيت الانطلاق والعودة</p>
+    </header>
+
+    <main>
+
+        <section class="days">
+
+            <h2>أيام عمل النقل الجامعي</h2>
+
+            <p>
+                النقل الجامعي متوفر من يوم السبت
+                إلى يوم الخميس، ما عدا يوم الجمعة.
+            </p>
+
+        </section>
+
+        <div class="schedule">
+
+            <section class="card">
+
+                <h2>الانطلاق نحو الجامعة</h2>
+
+                <p class="time">07:30 صباحاً</p>
+
+                <p class="time">01:30 مساءً</p>
+
+                
+            </section>
+
+            <section class="card">
+
+                <h2>العودة من الجامعة</h2>
+
+                <table>
+
+                    <tr>
+                        <th>مواقيت العودة</th>
+                    </tr>
+
+                    <tr>
+                        <td>11:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>12:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>16:00</td>
+                    </tr>
+
+                    <tr>
+                        <td>17:00</td>
+                    </tr>
+
+                </table>
+
+            </section>
+
+        </div>
+
+        <section class="notice">
+
+            <p>
+                ملاحظة: يرجى التأكد من المواقيت الرسمية
+                للنقل الجامعي، فقد تطرأ تغييرات على البرنامج.
+            </p>
+
+        </section>
+
+    </main>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5faf6;
+            margin: 20px;
+            text-align: center;
+            direction: rtl;
+        }
+
+        header {
+            background-color: #1b5332;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 40px;
+        }
+
+        header p {
+            font-size: 21px;
+        }
+
+        h2 {
+            color: #1b5332;
+        }
+
+        .days {
+            background-color: white;
+            padding: 20px;
+            margin: 25px auto;
+            width: 90%;
+            border: 2px solid #1b5332;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #e1f0e4;
+        }
+
+        .days h2 {
+            background-color: #1b5332;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .schedule {
+            display: flex;
+            gap: 20px;
+            width: 95%;
+            margin: auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 15px;
+            margin: 10px;
+            width: 45%;
+            border: 2px solid #1b5332;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px #e1f0e4;
+        }
+
+        .card h2 {
+            background-color: #1b5332;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .time {
+            background-color: #e6f2e8;
+            color: #1b5332;
+            font-size: 55px;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #1b5332;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+        }
+
+        td {
+            background-color: #e6f2e8;
+            padding: 12px;
+            border-bottom: 5px solid white;
+            border-radius: 5px;
+            color: #1b5332;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #c5dfca;
+        }
+
+        .notice {
+            background-color: #e6f2e8;
+            color: #1b5332;
+            padding: 20px;
+            margin: 25px auto;
+            width: 90%;
+            border: 2px solid #1b5332;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</body>
+</html>
